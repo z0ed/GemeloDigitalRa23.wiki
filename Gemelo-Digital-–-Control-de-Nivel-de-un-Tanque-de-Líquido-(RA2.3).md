@@ -234,8 +234,8 @@ Para evitar "ecos" (que un valor recién publicado vuelva desde Ubidots y revier
 - **Entradas (pull-down):** 5V → pulsador → pin Arduino, con resistencia de 10 kΩ desde ese mismo pin a GND. Sin presionar = 0, presionado = 1.
 - **Salidas:** pin Arduino → LED (ánodo, pata larga) → LED (cátodo) → resistencia 220 Ω → GND.
 
-> 📷 _Insertar aquí el diagrama esquemático y fotos del montaje._
-> `![Esquemático](imagenes/esquematico.png)`  `![Montaje](imagenes/protoboard.jpg)`
+<img width="336" height="465" alt="imagen" src="https://github.com/user-attachments/assets/177d10f1-b7c1-4983-b2b4-2ee5e2aacf43" />
+
 
 **Cableado en el protoboard**
 
@@ -343,11 +343,13 @@ Network 7 (toggle):
 
 Los networks 6 a 11 se ubicaron después de la lógica original; esto introduce un retardo de un ciclo de tarea (milisegundos), imperceptible frente al ciclo Modbus.
 
-> 📷 _Insertar captura del Ladder completo._ `![Ladder](imagenes/ladder.png)`
+<img width="1303" height="788" alt="imagen" src="https://github.com/user-attachments/assets/90515d1f-c3f8-46a4-87ed-664519687237" />
+<img width="1381" height="217" alt="imagen" src="https://github.com/user-attachments/assets/f90f4e76-2894-4b8e-b1ff-c20da31327c5" />
+
 
 **HMI.** Tres interruptores enlazados a `PLC_PRG.TOPOVERFLOW`, `PLC_PRG.MIDDLE` y `PLC_PRG.MINIMUMFILL`, y cinco lámparas: DESBORDA (`HIGH`), CORRECTO (`CORRECT`), BAJO (`LOW`), VACÍO (`EMPTY`) y ANOMALÍA (`ERROR`).
 
-> 📷 _Insertar captura del HMI._ `![HMI](imagenes/hmi.png)`
+<img width="905" height="504" alt="imagen" src="https://github.com/user-attachments/assets/022bf330-740d-4d27-b0b6-2595221d567e" />
 
 ### 4.4 Configuración Modbus en CODESYS
 
@@ -382,7 +384,12 @@ En CODESYS V3.5 SP22 (Modbus 4.6) el maestro se llama **Modbus Client** y el esc
 
 4. **I/O Mapping:** Botones Bit0–2 → `B1_HW`, `B2_HW`, `B3_HW`; Luces Bit0–4 → `CORRECT`, `LOW`, `HIGH`, `EMPTY`, `ERROR`. *Always update variables* = **Enabled 1**.
 
-> 📷 _Insertar capturas de los canales y del I/O Mapping._ `![Canales](imagenes/canales.png)`
+<img width="1047" height="309" alt="imagen" src="https://github.com/user-attachments/assets/8808a47e-70ad-4726-80db-5e3b72b54da3" />
+
+<img width="915" height="424" alt="imagen" src="https://github.com/user-attachments/assets/439da7c6-f665-4d46-ad09-697d696ff957" />
+
+<img width="1197" height="621" alt="imagen" src="https://github.com/user-attachments/assets/adbbab50-60b3-4d3f-91c3-9ad38e434e37" />
+
 
 5. **Ejecución en el runtime real:** desactivar *Online → Simulation*, iniciar **CODESYS Control Win V3 x64** (la ventana de consola debe mostrar `CODESYS Control ready`), y en *Device → Communication Settings → Scan Network* seleccionar el equipo. Luego *Login* con descarga y *Start*. Los íconos de Modbus_COM, Client y Server pasan a verde.
 
@@ -433,7 +440,7 @@ El dispositivo `tanque` y sus variables se crean automáticamente con el primer 
 | Monitoreo | 5 × Indicator + 1 × Metric | `vacio`, `bajo`, `correcto`, `desborda`, `anomalia`, `estado` |
 | Historial | 1 × Line chart | `estado` |
 
-> 📷 _Insertar captura del dashboard._ `![Dashboard Ubidots](imagenes/ubidots.png)`
+<img width="1411" height="895" alt="imagen" src="https://github.com/user-attachments/assets/f840f1f4-0abd-4c04-9b4b-d2617d046614" />
 
 ---
 
@@ -480,8 +487,6 @@ El dispositivo `tanque` y sus variables se crean automáticamente con el primer 
 | Pulsador → HMI / LED | < 0,2 s | Ciclos Modbus de 50 ms (lectura) y 100 ms (escritura) |
 | HMI / pulsador → Ubidots | 2 – 4 s | Periodo del puente (2 s) + latencia HTTPS |
 | Ubidots → HMI / LED | 2 – 4 s | Periodo del puente (2 s) + ciclo Modbus |
-
-> 🎥 _Video de la demostración:_ `[Gemelo digital RA2.3](URL_DEL_VIDEO)`
 
 ---
 
